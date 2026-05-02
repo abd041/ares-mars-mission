@@ -1,0 +1,269 @@
+/* Obsidian & Gold Design System */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-obsidian: #050505;
+    --accent-gold: #f59e0b;
+    --accent-gold-muted: rgba(245, 158, 11, 0.2);
+    --text-white: #ffffff;
+    --text-silver: #94a3b8;
+    --font-main: 'Outfit', sans-serif;
+    --font-serif: 'Cormorant Garamond', serif;
+}
+
+body.obsidian-mode {
+    font-family: var(--font-main);
+    background-color: var(--bg-obsidian);
+    color: var(--text-white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Minimalist Navigation --- */
+.main-nav {
+    position: fixed;
+    top: 0; width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem 4rem;
+    z-index: 1000;
+}
+
+.nav-logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.5em;
+    color: var(--accent-gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 3rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-silver);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-gold);
+}
+
+.nav-cta {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    border-bottom: 1px solid var(--accent-gold);
+    padding-bottom: 0.5rem;
+    cursor: pointer;
+}
+
+/* --- 3D Background Canvas --- */
+#webgl-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: -1;
+}
+
+/* --- Telemetry Overlay --- */
+.ui-layer {
+    position: fixed;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.global-telemetry {
+    bottom: 4rem;
+    left: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.telemetry-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.telemetry-item .label {
+    font-size: 0.55rem;
+    color: var(--text-silver);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.3rem;
+}
+
+.telemetry-item .value {
+    font-size: 0.8rem;
+    color: var(--accent-gold);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+}
+
+/* --- Narrative Chapters --- */
+.chapter {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 12%;
+}
+
+.chapter-content {
+    max-width: 900px;
+}
+
+.chapter-content.left { margin-right: auto; }
+.chapter-content.right { margin-left: auto; text-align: right; }
+.chapter-content.center { margin: 0 auto; text-align: center; }
+
+.meta-tag {
+    font-size: 0.65rem;
+    color: var(--accent-gold);
+    letter-spacing: 0.5em;
+    margin-bottom: 2.5rem;
+}
+
+h1 {
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.85;
+    font-weight: 300;
+    letter-spacing: -0.05em;
+}
+
+h2 {
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 0.9;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    margin-bottom: 2rem;
+}
+
+em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-silver);
+    max-width: 600px;
+    margin-bottom: 3rem;
+}
+
+.chapter-content.right p { margin-left: auto; }
+.chapter-content.center p { margin-left: auto; margin-right: auto; }
+
+.subtitle {
+    font-size: 1.5rem;
+    font-weight: 100;
+    color: var(--text-white);
+    max-width: 700px;
+}
+
+.scroll-prompt {
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    margin-top: 5rem;
+    opacity: 0.5;
+}
+
+/* --- Data Reveal Grid --- */
+.data-reveal {
+    display: flex;
+    gap: 4rem;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 3rem;
+}
+
+.chapter-content.right .data-reveal { justify-content: flex-end; }
+
+.data-point {
+    display: flex;
+    flex-direction: column;
+}
+
+.d-label {
+    font-size: 0.5rem;
+    color: var(--text-silver);
+    letter-spacing: 0.3em;
+    margin-bottom: 0.5rem;
+}
+
+.d-value {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--accent-gold);
+}
+
+/* --- Climax Interaction --- */
+.gold-btn {
+    padding: 1.8rem 6rem;
+    background: transparent;
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    font-family: var(--font-main);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-btn:hover {
+    background: var(--accent-gold);
+    color: var(--bg-obsidian);
+    box-shadow: 0 0 50px var(--accent-gold-muted);
+    letter-spacing: 0.5em;
+}
+
+.minimal-footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 8rem 0 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    margin-top: 4rem;
+}
+
+.f-brand {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--text-silver);
+}
+
+.f-links {
+    display: flex;
+    gap: 3rem;
+}
+
+.f-links a {
+    text-decoration: none;
+    color: var(--accent-gold);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+}
+
+.stagger { opacity: 0; transform: translateY(50px); }
+
+@media (max-width: 1024px) {
+    .main-nav { padding: 2rem; }
+    .chapter { padding: 0 5%; }
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .chapter-content { max-width: 100%; }
+    h1 { font-size: 12vw; }
+}

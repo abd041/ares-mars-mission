@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARES | The Red Frontier</title>
+    <meta name="description" content="A cinematic mission into the future of humanity. The ARES flagship Mars colonization initiative.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;500;700&family=Cormorant+Garamond:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Dependencies -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="obsidian-mode">
+    <!-- Minimalist Navigation -->
+    <nav class="main-nav">
+        <div class="nav-logo">ARES</div>
+        <div class="nav-links">
+            <a href="#ch1">VISION</a>
+            <a href="#ch2">DESCENT</a>
+            <a href="#ch3">FOUNDATION</a>
+            <a href="#ch4">EVOLUTION</a>
+            <a href="#ch5">INHERITANCE</a>
+        </div>
+        <div class="nav-cta">JOIN_MISSION</div>
+    </nav>
+
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- UI Overlay Layers -->
+    <div class="ui-layer global-telemetry">
+        <div class="telemetry-item">
+            <span class="label">COORDINATES</span>
+            <span class="value">18.4°N 22.6°W</span>
+        </div>
+        <div class="telemetry-item">
+            <span class="label">ATM_PRESSURE</span>
+            <span class="value">0.088 PSI</span>
+        </div>
+    </div>
+
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+            
+            <!-- CHAPTER 1: THE VISION -->
+            <section class="chapter hero-chapter" id="ch1">
+                <div class="chapter-content">
+                    <div class="meta-tag stagger">CHAPTER_01 // THE_VISION</div>
+                    <h1 class="stagger">Humanity’s <br><em>Next World.</em></h1>
+                    <p class="subtitle stagger">Establishing a permanent sanctuary beyond the stars. A trillion-dollar initiative to safeguard the light of consciousness.</p>
+                    <div class="scroll-prompt stagger">SCROLL_TO_BEGIN</div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 2: THE DESCENT -->
+            <section class="chapter" id="ch2">
+                <div class="chapter-content left">
+                    <div class="meta-tag stagger">CHAPTER_02 // THE_DESCENT</div>
+                    <h2 class="stagger">Piercing the <br><em>Obsidian Veil.</em></h2>
+                    <p class="stagger">Our arrival marks the end of solitude for the Red Planet. Deploying orbital mirrors and atmospheric probes to map the path of the first pioneers.</p>
+                    <div class="data-reveal stagger">
+                        <div class="data-point">
+                            <span class="d-label">ENTRY_VELOCITY</span>
+                            <span class="d-value">21,000 KPH</span>
+                        </div>
+                        <div class="data-point">
+                            <span class="d-label">LANDING_PROB</span>
+                            <span class="d-value">99.8%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 3: THE FOUNDATION -->
+            <section class="chapter" id="ch3">
+                <div class="chapter-content right">
+                    <div class="meta-tag stagger">CHAPTER_03 // THE_FOUNDATION</div>
+                    <h2 class="stagger">The First <br><em>Habitations.</em></h2>
+                    <p class="stagger">Ancient regolith, transformed into modern fortresses. Our colony is built upon the very soil that once knew only dust and wind.</p>
+                    <div class="data-reveal stagger">
+                        <div class="data-point">
+                            <span class="d-label">SHIELDING_LVL</span>
+                            <span class="d-value">ALPHA_V</span>
+                        </div>
+                        <div class="data-point">
+                            <span class="d-label">GEO_STABILITY</span>
+                            <span class="d-value">OPTIMAL</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 4: THE EVOLUTION -->
+            <section class="chapter" id="ch4">
+                <div class="chapter-content left">
+                    <div class="meta-tag stagger">CHAPTER_04 // THE_EVOLUTION</div>
+                    <h2 class="stagger">A World <br><em>In Bloom.</em></h2>
+                    <p class="stagger">Planetary engineering at an unprecedented scale. Thickening the atmosphere, heating the poles, and coaxing life from the barren oxides.</p>
+                    <div class="data-reveal stagger">
+                        <div class="data-point">
+                            <span class="d-label">O2_GEN_CAP</span>
+                            <span class="d-value">12.4 MT/Y</span>
+                        </div>
+                        <div class="data-point">
+                            <span class="d-label">TEMP_RISE</span>
+                            <span class="d-value">+4.2°C</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 5: THE INHERITANCE -->
+            <section class="chapter final-chapter" id="ch5">
+                <div class="chapter-content center">
+                    <div class="meta-tag stagger">CHAPTER_05 // THE_INHERITANCE</div>
+                    <h2 class="stagger" style="font-size: 6vw;">Become <br><em>Multi-Planetary.</em></h2>
+                    <p class="subtitle stagger" style="margin: 0 auto 4rem;">The greatest migration in history is no longer a dream. It is a reality. Secure your legacy among the stars.</p>
+                    <div class="stagger">
+                        <button class="gold-btn">INITIATE_ENROLLMENT</button>
+                    </div>
+                </div>
+                
+                <footer class="minimal-footer stagger">
+                    <div class="f-brand">ARES INTERPLANETARY // MCMLXXXIV</div>
+                    <div class="f-links">
+                        <a href="#">X_COMMS</a>
+                        <a href="#">MISSION_LOGS</a>
+                        <a href="#">LEGAL</a>
+                    </div>
+                </footer>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
